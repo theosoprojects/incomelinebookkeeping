@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 64" role="img" aria-label="Hubdoc">
+  <rect x="4" y="8" width="48" height="48" rx="8" fill="#13b5ea"/>
+  <path d="M16 40V24h6.2c3.6 0 5.8 1.8 5.8 4.6 0 2.8-2.2 4.6-5.8 4.6H20.2V40H16zm4.2-10.2h1.8c1.5 0 2.4-.7 2.4-1.8s-.9-1.8-2.4-1.8h-1.8v3.6zM32 40V24h4.2l4.6 9.2V24H45v16h-4.1L36.2 30.6V40H32z" fill="#fff"/>
+  <text x="64" y="38" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#12324d">Hubdoc</text>
+</svg>

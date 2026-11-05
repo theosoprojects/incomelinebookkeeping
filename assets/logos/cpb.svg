@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" role="img" aria-label="CPB Canada">
+  <circle cx="32" cy="32" r="28" fill="#0c4a8a"/>
+  <circle cx="32" cy="32" r="22" fill="none" stroke="#d4b15a" stroke-width="2"/>
+  <text x="32" y="37" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#ffffff">CPB</text>
+  <text x="68" y="28" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0c4a8a">CPB CANADA</text>
+  <text x="68" y="46" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#4d6272">Certified Member</text>
+</svg>

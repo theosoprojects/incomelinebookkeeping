@@ -1,0 +1,204 @@
+(function () {
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!reduceMotion) {
+    document.documentElement.classList.add("motion");
+
+    var selectors = [
+      ".section-head",
+      ".industry-card",
+      ".card",
+      ".service-card",
+      ".step",
+      ".mission-card",
+      ".cred-list > li",
+      ".soft-badges > .badge",
+      ".soft-badges > img",
+      ".service",
+      ".contact-card",
+      ".form",
+      ".cta-band",
+      ".trust-list > .badge",
+      ".check-list > li",
+      ".story > *",
+      ".split > .portrait",
+      ".page-hero .container > *",
+      ".call-strip-inner > *",
+      ".familiar-grid > div",
+      ".footer-grid > *"
+    ];
+
+    var seen = new Set();
+    var nodes = [];
+    document.querySelectorAll(selectors.join(",")).forEach(function (el) {
+      if (seen.has(el) || el.closest(".hero")) return;
+      seen.add(el);
+      nodes.push(el);
+    });
+
+    var counts = new Map();
+    nodes.forEach(function (el) {
+      var parent = el.parentElement;
+      var index = counts.get(parent) || 0;
+      counts.set(parent, index + 1);
+      el.style.setProperty("--delay", Math.min(index, 7) * 80 + "ms");
+      el.classList.add("reveal");
+    });
+
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.14, rootMargin: "0px 0px -6% 0px" });
+      nodes.forEach(function (el) { observer.observe(el); });
+    } else {
+      nodes.forEach(function (el) { el.classList.add("is-in"); });
+    }
+  }
+
+  const header = document.querySelector(".site-header");
+  const toggle = document.querySelector(".nav-toggle");
+  const nav = document.querySelector(".site-nav");
+
+  if (header) {
+    const onScroll = function () {
+      header.classList.toggle("is-scrolled", window.scrollY > 8);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  if (toggle && nav) {
+    const closeNav = function () {
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open menu");
+      document.body.classList.remove("nav-open");
+    };
+
+    toggle.addEventListener("click", function () {
+      const open = !nav.classList.contains("is-open");
+      nav.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      document.body.classList.toggle("nav-open", open);
+    });
+
+    nav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", closeNav);
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closeNav();
+    });
+  }
+
+  function openHashTarget() {
+    const id = decodeURIComponent(location.hash.replace("#", ""));
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    const details = target.closest("details");
+    if (details) details.open = true;
+  }
+
+  openHashTarget();
+  window.addEventListener("hashchange", openHashTarget);
+
+  const form = document.querySelector("#consult-form");
+  if (!form) return;
+
+  const success = document.querySelector("#form-success");
+  const fields = {
+    name: form.querySelector("#name"),
+    email: form.querySelector("#email"),
+    phone: form.querySelector("#phone"),
+    business: form.querySelector("#business"),
+    service: form.querySelector("#service"),
+    message: form.querySelector("#message"),
+    website: form.querySelector("#website")
+  };
+
+  function setError(input, message) {
+    const error = document.getElementById(input.getAttribute("aria-describedby"));
+    if (!message) {
+      input.removeAttribute("aria-invalid");
+      if (error) error.hidden = true;
+      return;
+    }
+    input.setAttribute("aria-invalid", "true");
+    if (error) {
+      error.textContent = message;
+      error.hidden = false;
+    }
+  }
+
+  function validate() {
+    let firstInvalid = null;
+    const name = fields.name.value.trim();
+    const email = fields.email.value.trim();
+    const phone = fields.phone.value.trim();
+    const service = fields.service.value;
+    const message = fields.message.value.trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const digits = phone.replace(/\D/g, "");
+
+    const checks = [
+      [fields.name, name.length >= 2 ? "" : "Enter your name."],
+      [fields.email, emailOk ? "" : "Enter a valid email address."],
+      [fields.phone, phone && digits.length < 10 ? "Enter a phone number with at least 10 digits, or leave this blank." : ""],
+      [fields.service, service ? "" : "Select a service."],
+      [fields.message, message ? "" : "Tell us a little about what you need."]
+    ];
+
+    checks.forEach(function (check) {
+      setError(check[0], check[1]);
+      if (check[1] && !firstInvalid) firstInvalid = check[0];
+    });
+
+    return firstInvalid;
+  }
+
+  Object.keys(fields).forEach(function (key) {
+    const input = fields[key];
+    if (!input || key === "website") return;
+    input.addEventListener("input", function () {
+      if (input.getAttribute("aria-invalid") === "true") validate();
+    });
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const invalid = validate();
+    if (invalid) {
+      invalid.focus();
+      return;
+    }
+
+    if (success) {
+      success.hidden = false;
+      success.focus();
+    }
+
+    if (fields.website && fields.website.value.trim()) return;
+
+    const name = fields.name.value.trim();
+    const body = [
+      "Name: " + name,
+      "Email: " + fields.email.value.trim(),
+      "Phone: " + (fields.phone.value.trim() || "Not provided"),
+      "Business type: " + (fields.business.value || "Not provided"),
+      "Service: " + fields.service.options[fields.service.selectedIndex].text,
+      "",
+      fields.message.value.trim()
+    ].join("\n");
+
+    window.location.href =
+      "mailto:incomeline100@gmail.com" +
+      "?subject=" + encodeURIComponent("Consultation request from " + name) +
+      "&body=" + encodeURIComponent(body);
+  });
+})();
