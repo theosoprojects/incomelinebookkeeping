@@ -6,25 +6,19 @@
 
     var selectors = [
       ".section-head",
-      ".industry-card",
       ".card",
-      ".service-card",
+      ".flip-card",
       ".step",
-      ".mission-card",
       ".cred-list > li",
-      ".soft-badges > .badge",
-      ".soft-badges > img",
-      ".service",
       ".contact-card",
       ".form",
       ".cta-band",
-      ".trust-list > .badge",
       ".check-list > li",
       ".story > *",
       ".split > .portrait",
       ".page-hero .container > *",
-      ".call-strip-inner > *",
-      ".familiar-grid > div",
+      ".contact-visual",
+      ".spotlight-profile",
       ".footer-grid > *"
     ];
 
@@ -96,6 +90,20 @@
     });
   }
 
+  function setFlipState(card, open) {
+    var btn = card.querySelector(".flip-toggle");
+    card.classList.toggle("is-flipped", open);
+    if (btn) btn.setAttribute("aria-pressed", String(open));
+  }
+
+  document.querySelectorAll(".flip-card").forEach(function (card) {
+    var btn = card.querySelector(".flip-toggle");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      setFlipState(card, !card.classList.contains("is-flipped"));
+    });
+  });
+
   function openHashTarget() {
     const id = decodeURIComponent(location.hash.replace("#", ""));
     if (!id) return;
@@ -103,6 +111,12 @@
     if (!target) return;
     const details = target.closest("details");
     if (details) details.open = true;
+    if (target.classList.contains("flip-card")) {
+      document.querySelectorAll(".flip-card.is-flipped").forEach(function (card) {
+        if (card !== target) setFlipState(card, false);
+      });
+      setFlipState(target, true);
+    }
   }
 
   openHashTarget();
@@ -112,6 +126,7 @@
   if (!form) return;
 
   const success = document.querySelector("#form-success");
+  const formError = document.querySelector("#form-error");
   const fields = {
     name: form.querySelector("#name"),
     email: form.querySelector("#email"),
@@ -166,17 +181,27 @@
     const input = fields[key];
     if (!input || key === "website") return;
     input.addEventListener("input", function () {
-      if (input.getAttribute("aria-invalid") === "true") validate();
+      if (input.getAttribute("aria-invalid") === "true") {
+        const stillInvalid = validate();
+        if (!stillInvalid && formError) formError.hidden = true;
+      }
     });
   });
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
+    if (success) success.hidden = true;
     const invalid = validate();
     if (invalid) {
+      if (formError) {
+        formError.hidden = false;
+        formError.focus();
+      }
       invalid.focus();
       return;
     }
+
+    if (formError) formError.hidden = true;
 
     if (success) {
       success.hidden = false;
@@ -197,7 +222,7 @@
     ].join("\n");
 
     window.location.href =
-      "mailto:incomeline100@gmail.com" +
+      "mailto:info@incomeline.ca" +
       "?subject=" + encodeURIComponent("Consultation request from " + name) +
       "&body=" + encodeURIComponent(body);
   });
