@@ -20,6 +20,8 @@
   --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
   --shadow-lift: 0 2px 8px rgba(15, 23, 42, 0.07);
   --header: 84px;
+  --topbar: #465463;
+  --panel-green: rgba(56, 180, 130, 0.92);
   --font: "Open Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --serif: Lexend, "Segoe UI", sans-serif;
   --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
@@ -45,6 +47,7 @@ body {
   letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 img {
@@ -253,7 +256,7 @@ address {
 }
 
 .topbar {
-  background: var(--blue);
+  background: var(--topbar);
   color: #f8fafc;
   font-size: 0.86rem;
 }
@@ -445,7 +448,7 @@ body.nav-open {
 
 .hero-panel {
   width: min(920px, 100%);
-  background: rgba(56, 180, 130, 0.92);
+  background: var(--panel-green);
   color: #fff;
   border-radius: 6px;
   border: 1px solid rgba(255, 255, 255, 0.15);
@@ -770,7 +773,7 @@ body.nav-open {
   gap: 1rem;
 }
 
-.spotlight img {
+.spotlight-photo img {
   width: 100%;
   height: auto;
   object-fit: contain;
@@ -786,6 +789,24 @@ body.nav-open {
   padding: 1.1rem 1.15rem;
 }
 
+.spotlight-profile-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.spotlight-profile-badge {
+  flex: none;
+  width: 72px;
+  max-width: 88px;
+  height: auto;
+  max-height: 76px;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
 .spotlight-name {
   font-family: var(--serif);
   font-weight: 700;
@@ -795,18 +816,9 @@ body.nav-open {
 }
 
 .spotlight-role {
-  margin: 0 0 0.85rem;
+  margin: 0;
   color: var(--muted);
   font-size: 1rem;
-}
-
-.spotlight-profile img {
-  width: auto;
-  height: 56px;
-  max-width: 140px;
-  object-fit: contain;
-  border: 0;
-  border-radius: 0;
 }
 
 .spot-list {
@@ -958,6 +970,18 @@ body.nav-open {
 .float-chip span {
   color: var(--muted);
   font-size: 0.9rem;
+}
+
+.portrait-badge {
+  flex: none;
+  width: 56px;
+  max-width: 72px;
+  height: auto;
+  max-height: 60px;
+  object-fit: contain;
+  border-radius: 0;
+  box-shadow: none;
+  aspect-ratio: auto;
 }
 
 .float-chip {
@@ -1180,16 +1204,16 @@ body.nav-open {
 }
 
 .cta-band {
-  background: #33475b;
+  background: var(--panel-green);
   color: var(--white);
-  border-radius: 14px;
-  border: 1px solid #2a3a4a;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
   padding: 2.4rem 1.5rem;
   box-shadow: none;
 }
 
 .cta-band h2 {
-  color: var(--green);
+  color: var(--white);
   max-width: none;
 }
 
@@ -1933,7 +1957,7 @@ select {
     height: 100%;
   }
 
-  .spotlight img {
+  .spotlight-photo img {
     position: absolute;
     inset: 0;
     width: 100%;

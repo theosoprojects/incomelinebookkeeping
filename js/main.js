@@ -188,12 +188,17 @@
     });
   });
 
+  const submitButton = form.querySelector('button[type="submit"]');
+  const submitLabel = submitButton ? submitButton.textContent : "Send Message";
+  const endpoint = form.getAttribute("data-endpoint") || "/api/contact";
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     if (success) success.hidden = true;
     const invalid = validate();
     if (invalid) {
       if (formError) {
+        formError.textContent = "Please check the highlighted fields and try again.";
         formError.hidden = false;
         formError.focus();
       }
@@ -201,29 +206,64 @@
       return;
     }
 
-    if (formError) formError.hidden = true;
-
-    if (success) {
-      success.hidden = false;
-      success.focus();
-    }
-
     if (fields.website && fields.website.value.trim()) return;
 
-    const name = fields.name.value.trim();
-    const body = [
-      "Name: " + name,
-      "Email: " + fields.email.value.trim(),
-      "Phone: " + (fields.phone.value.trim() || "Not provided"),
-      "Business type: " + (fields.business.value || "Not provided"),
-      "Service: " + fields.service.options[fields.service.selectedIndex].text,
-      "",
-      fields.message.value.trim()
-    ].join("\n");
+    if (formError) formError.hidden = true;
 
-    window.location.href =
-      "mailto:info@incomeline.ca" +
-      "?subject=" + encodeURIComponent("Consultation request from " + name) +
-      "&body=" + encodeURIComponent(body);
+    const name = fields.name.value.trim();
+    const serviceLabel = fields.service.options[fields.service.selectedIndex].text;
+    const payload = {
+      name: name,
+      email: fields.email.value.trim(),
+      phone: fields.phone.value.trim(),
+      business: fields.business.value,
+      service: fields.service.value,
+      serviceLabel: serviceLabel,
+      message: fields.message.value.trim()
+    };
+
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending…";
+    }
+
+    fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      body: JSON.stringify(payload)
+    })
+      .then(function (res) {
+        return res.json().catch(function () {
+          return {};
+        }).then(function (data) {
+          if (!res.ok) {
+            const message =
+              (data && data.error) ||
+              "We could not send your message right now. Please call 204-698-5007 or email info@incomeline.ca.";
+            throw new Error(message);
+          }
+          form.reset();
+          if (success) {
+            success.hidden = false;
+            success.focus();
+          }
+        });
+      })
+      .catch(function (err) {
+        if (formError) {
+          formError.textContent = err.message || "We could not send your message. Please call or email us directly.";
+          formError.hidden = false;
+          formError.focus();
+        }
+      })
+      .finally(function () {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.textContent = submitLabel;
+        }
+      });
   });
 })();
