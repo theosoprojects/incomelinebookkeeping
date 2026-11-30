@@ -1318,10 +1318,10 @@ body.nav-open {
   border-bottom: 1px solid var(--line);
 }
 
-.hero--irina {
+.hero--how-it-works {
   background:
-    linear-gradient(90deg, rgba(11, 60, 145, 0.55), rgba(30, 41, 59, 0.2)),
-    url("../assets/irina-desk-new.jpg") center 42% / cover no-repeat;
+    linear-gradient(90deg, rgba(30, 41, 59, 0.35), rgba(30, 41, 59, 0.1)),
+    url("../assets/how-it-works-hero.jpg") center center / cover no-repeat;
 }
 
 .page-hero h1,
