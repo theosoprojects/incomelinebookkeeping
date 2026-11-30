@@ -42,6 +42,8 @@ Works for every push to `main`, regardless of commit author.
 
 Optional: Vercel → **Settings** → **Git** → turn off automatic production deploys if you only want Actions (avoids duplicate “Blocked” entries).
 
-## Formspree (contact form)
+## Contact form email
 
-After the site deploys, set **Environment Variable** `FORMSPREE_FORM_ID` on the Vercel project (see `.env.example`).
+By default the form posts in the browser to **FormSubmit** (`info@incomeline.ca`). The first successful submit sends a **one-time activation link** to that inbox — open it so later messages are delivered.
+
+**Formspree (optional, preferred):** create a form at [formspree.io](https://formspree.io) for `info@incomeline.ca`, then set the form ID in `js/form-config.js` (`formspreeId`). Alternatively set Vercel env `FORMSPREE_FORM_ID` and keep `data-endpoint="/api/contact"` for server-side relay on production only.

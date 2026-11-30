@@ -190,7 +190,72 @@
 
   const submitButton = form.querySelector('button[type="submit"]');
   const submitLabel = submitButton ? submitButton.textContent : "Send Message";
-  const endpoint = form.getAttribute("data-endpoint") || "/api/contact";
+
+  function contactFormId() {
+    const config = window.INCOME_LINE_FORM || {};
+    const fromForm = (form.getAttribute("data-formspree-id") || "").trim();
+    const fromConfig = (config.formspreeId || "").trim();
+    return fromForm || fromConfig;
+  }
+
+  function contactSubmitTarget() {
+    const formId = contactFormId();
+    if (formId) {
+      return { url: "https://formspree.io/f/" + formId, mode: "formspree" };
+    }
+    return { url: "https://formsubmit.co/ajax/info@incomeline.ca", mode: "formsubmit" };
+  }
+
+  function buildContactPayload(name, serviceLabel) {
+    const email = fields.email.value.trim();
+    const phone = fields.phone.value.trim();
+    const business = fields.business.value;
+    const message = fields.message.value.trim();
+    const subject = "Consultation request from " + name;
+    const target = contactSubmitTarget();
+
+    if (target.mode === "formsubmit") {
+      return {
+        name: name,
+        email: email,
+        phone: phone || "Not provided",
+        business: business || "Not provided",
+        service: serviceLabel,
+        message: message,
+        _subject: subject,
+        _captcha: "false",
+        _template: "table"
+      };
+    }
+
+    return {
+      name: name,
+      email: email,
+      phone: phone || "Not provided",
+      business: business || "Not provided",
+      service: serviceLabel,
+      message: message,
+      _replyto: email,
+      _subject: subject
+    };
+  }
+
+  function contactSubmitFailed(res, data, mode) {
+    if (mode === "formsubmit" && data && data.success === "false" && data.message) {
+      return data.message;
+    }
+    if (data && data.error) return data.error;
+    if (data && data.errors && data.errors.length) {
+      return data.errors.map(function (e) { return e.message; }).join(" ");
+    }
+    if (res && res.status === 503) {
+      return "The contact form is not configured on the server yet. Please call 204-698-5007 or email info@incomeline.ca.";
+    }
+    if (res && res.status === 404) {
+      return "The contact form cannot reach the server from this preview. Use the live site or email info@incomeline.ca.";
+    }
+    return "We could not send your message right now. Please call 204-698-5007 or email info@incomeline.ca.";
+  }
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -212,22 +277,15 @@
 
     const name = fields.name.value.trim();
     const serviceLabel = fields.service.options[fields.service.selectedIndex].text;
-    const payload = {
-      name: name,
-      email: fields.email.value.trim(),
-      phone: fields.phone.value.trim(),
-      business: fields.business.value,
-      service: fields.service.value,
-      serviceLabel: serviceLabel,
-      message: fields.message.value.trim()
-    };
+    const target = contactSubmitTarget();
+    const payload = buildContactPayload(name, serviceLabel);
 
     if (submitButton) {
       submitButton.disabled = true;
       submitButton.textContent = "Sending…";
     }
 
-    fetch(endpoint, {
+    fetch(target.url, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -239,11 +297,11 @@
         return res.json().catch(function () {
           return {};
         }).then(function (data) {
-          if (!res.ok) {
-            const message =
-              (data && data.error) ||
-              "We could not send your message right now. Please call 204-698-5007 or email info@incomeline.ca.";
-            throw new Error(message);
+          const formsubmitOk =
+            target.mode === "formsubmit" && res.ok && !(data && data.success === "false");
+          const formspreeOk = target.mode === "formspree" && res.ok && !(data && data.error);
+          if (!formsubmitOk && !formspreeOk) {
+            throw new Error(contactSubmitFailed(res, data, target.mode));
           }
           form.reset();
           if (success) {
