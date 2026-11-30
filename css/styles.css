@@ -1351,6 +1351,14 @@ body.nav-open {
   margin-top: 0.7rem;
 }
 
+.story-partner h2 {
+  margin-top: 0;
+}
+
+.story-intro p + p {
+  margin-top: 1rem;
+}
+
 .mission-card h3 {
   font-size: 1.5rem;
   margin-bottom: 0.7rem;
@@ -1976,6 +1984,22 @@ select {
     grid-template-columns: 1.05fr 0.95fr;
     gap: 3rem;
     align-items: start;
+  }
+
+  .split--story {
+    align-items: stretch;
+  }
+
+  .story--split {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    gap: 2.5rem;
+  }
+
+  .story-partner {
+    padding-top: 2.75rem;
   }
 
   .split .portrait {
