@@ -436,8 +436,8 @@ body.nav-open {
   min-height: 560px;
   color: var(--white);
   background:
-    linear-gradient(90deg, rgba(30, 41, 59, 0.35), rgba(30, 41, 59, 0.1)),
-    url("../assets/how-it-works-hero.jpg") center center / cover no-repeat;
+    linear-gradient(90deg, rgba(20, 28, 36, 0.28), rgba(20, 28, 36, 0.12)),
+    url("../assets/hero-books.jpg") center 35% / cover no-repeat;
   padding: 4.5rem 0 5rem;
 }
 
@@ -1320,8 +1320,8 @@ body.nav-open {
 
 .hero--how-it-works {
   background:
-    linear-gradient(90deg, rgba(30, 41, 59, 0.35), rgba(30, 41, 59, 0.1)),
-    url("../assets/how-it-works-hero.jpg") center center / cover no-repeat;
+    linear-gradient(90deg, rgba(20, 28, 36, 0.28), rgba(20, 28, 36, 0.12)),
+    url("../assets/hero-books.jpg") center 35% / cover no-repeat;
 }
 
 .page-hero h1,
