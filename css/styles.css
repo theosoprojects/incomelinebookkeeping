@@ -805,6 +805,7 @@ body.nav-open {
   border-radius: 8px;
   background: var(--blue-soft);
   padding: 1.1rem 1.15rem;
+  isolation: isolate;
 }
 
 .spotlight-profile-head {
@@ -823,6 +824,8 @@ body.nav-open {
   border: 0;
   border-radius: 0;
   box-shadow: none;
+  mix-blend-mode: multiply;
+  background: transparent;
 }
 
 .spotlight-name {
