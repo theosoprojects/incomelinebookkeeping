@@ -11,7 +11,9 @@
   --ink: #1e293b;
   --muted: #475569;
   --line: #e2e8f0;
-  --paper: #f8fafc;
+  --paper: #d6dae1;
+  --canvas: #e3e6eb;
+  --surface: #f3f4f6;
   --white: #ffffff;
   --danger: #9f1239;
   --danger-bg: #fff5f7;
@@ -41,7 +43,7 @@ body {
   margin: 0;
   font-family: var(--font);
   color: var(--ink);
-  background: var(--white);
+  background: var(--canvas);
   line-height: 1.7;
   font-size: 1.0625rem;
   letter-spacing: 0;
@@ -304,7 +306,7 @@ address {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: var(--white);
+  background: var(--canvas);
   border-bottom: 1px solid var(--line);
   transition: border-color 0.35s var(--ease), background 0.35s var(--ease);
 }
@@ -657,7 +659,7 @@ body.nav-open {
   flex-direction: column;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  background: var(--white);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-top: 3px solid var(--green);
   border-radius: 16px;
@@ -672,7 +674,7 @@ body.nav-open {
 
 .flip-card:nth-child(odd) .flip-front,
 .flip-card:nth-child(odd) .flip-back {
-  background: var(--white);
+  background: var(--surface);
   border-top-color: var(--green);
 }
 
@@ -1122,7 +1124,7 @@ body.nav-open {
 .step,
 .contact-card,
 .mission-card {
-  background: var(--white);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 1.5rem 1.4rem;
@@ -1574,7 +1576,7 @@ body.nav-open {
 }
 
 .step:nth-child(odd) {
-  background: var(--white);
+  background: var(--surface);
   border-top-color: var(--green);
 }
 
@@ -1696,7 +1698,7 @@ body.nav-open {
   height: 100%;
   min-height: 220px;
   object-fit: cover;
-  object-position: center 40%;
+  object-position: center 32%;
 }
 
 .contact-stack {
