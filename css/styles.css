@@ -1604,18 +1604,13 @@ body.nav-open {
 }
 
 .why-grid .card:nth-child(odd) {
-  background: var(--white);
-  border-top-color: var(--green);
+  background: var(--blue-soft);
+  border-top-color: var(--blue);
 }
 
 .why-grid .card:nth-child(even) {
-  background: var(--paper);
-  border-top-color: var(--blue);
-}
-
-.why-grid .card-cloud {
-  background: var(--blue-soft);
-  border-top-color: var(--blue);
+  background: var(--green-soft);
+  border-top-color: var(--green);
 }
 
 .contact-card h2,
