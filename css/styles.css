@@ -1613,7 +1613,7 @@ body.nav-open {
   border-top-color: var(--green);
 }
 
-.why-grid .card-green {
+.why-grid .card.card-green {
   background: var(--green-soft);
   border-top-color: var(--green);
 }
