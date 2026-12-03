@@ -1002,6 +1002,10 @@ body.nav-open {
   white-space: nowrap;
 }
 
+.portrait figcaption > span {
+  min-width: 0;
+}
+
 .portrait-badge {
   flex: none;
   width: 72px;
@@ -2240,6 +2244,11 @@ select {
   .portrait figcaption {
     align-items: center;
     flex-direction: row;
+  }
+
+  .portrait figcaption strong,
+  .portrait figcaption span span {
+    white-space: normal;
   }
 
   .hero-actions,
