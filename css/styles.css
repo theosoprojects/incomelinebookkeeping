@@ -670,6 +670,18 @@ body.nav-open {
   background: #fbfcfd;
 }
 
+.flip-card:nth-child(odd) .flip-front,
+.flip-card:nth-child(odd) .flip-back {
+  background: var(--white);
+  border-top-color: var(--green);
+}
+
+.flip-card:nth-child(even) .flip-front,
+.flip-card:nth-child(even) .flip-back {
+  background: var(--paper);
+  border-top-color: var(--blue);
+}
+
 .flip-title {
   display: block;
   font-family: var(--serif);
@@ -1583,6 +1595,16 @@ body.nav-open {
 .step:nth-child(4) .step-num {
   background: var(--blue-deep);
   color: #fff;
+}
+
+.why-grid .card:nth-child(odd) {
+  background: var(--white);
+  border-top-color: var(--green);
+}
+
+.why-grid .card:nth-child(even) {
+  background: var(--paper);
+  border-top-color: var(--blue);
 }
 
 .contact-card h2,
