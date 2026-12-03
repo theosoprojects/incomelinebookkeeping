@@ -11,8 +11,7 @@
   --ink: #1e293b;
   --muted: #475569;
   --line: #e2e8f0;
-  --paper: #eceeef;
-  --page: #f2f2f2;
+  --paper: #f8fafc;
   --white: #ffffff;
   --danger: #9f1239;
   --danger-bg: #fff5f7;
@@ -42,7 +41,7 @@ body {
   margin: 0;
   font-family: var(--font);
   color: var(--ink);
-  background: var(--page);
+  background: var(--white);
   line-height: 1.7;
   font-size: 1.0625rem;
   letter-spacing: 0;
@@ -228,7 +227,7 @@ address {
 }
 
 .btn-light {
-  background: var(--page);
+  background: var(--white);
   color: var(--blue-deep);
 }
 
@@ -305,7 +304,7 @@ address {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: var(--page);
+  background: var(--white);
   border-bottom: 1px solid var(--line);
   transition: border-color 0.35s var(--ease), background 0.35s var(--ease);
 }
@@ -356,7 +355,7 @@ address {
   height: 44px;
   border-radius: 4px;
   border: 1px solid var(--line);
-  background: var(--page);
+  background: var(--white);
   color: var(--blue-deep);
   display: inline-flex;
   align-items: center;
@@ -392,7 +391,7 @@ address {
   left: 0;
   right: 0;
   top: 100%;
-  background: var(--page);
+  background: var(--white);
   padding: 0.4rem 1.25rem 1.25rem;
   border-bottom: 1px solid var(--line);
   box-shadow: none;
@@ -658,7 +657,7 @@ body.nav-open {
   flex-direction: column;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  background: var(--page);
+  background: var(--white);
   border: 1px solid var(--line);
   border-top: 3px solid var(--green);
   border-radius: 16px;
@@ -673,7 +672,7 @@ body.nav-open {
 
 .flip-card:nth-child(odd) .flip-front,
 .flip-card:nth-child(odd) .flip-back {
-  background: var(--page);
+  background: var(--white);
   border-top-color: var(--green);
 }
 
@@ -974,7 +973,7 @@ body.nav-open {
   bottom: 1rem;
   width: auto;
   max-width: none;
-  background: rgba(242, 242, 242, 0.96);
+  background: rgba(255, 255, 255, 0.96);
   border-radius: 12px;
   padding: 1rem 1.15rem;
   display: flex;
@@ -1019,7 +1018,7 @@ body.nav-open {
   position: absolute;
   top: 1rem;
   left: 1rem;
-  background: var(--page);
+  background: var(--white);
   border-radius: 12px;
   padding: 0.7rem 0.9rem;
   box-shadow: var(--shadow);
@@ -1061,7 +1060,7 @@ body.nav-open {
 }
 
 .trust {
-  background: var(--page);
+  background: var(--white);
   border-bottom: 1px solid var(--line);
 }
 
@@ -1135,7 +1134,7 @@ body.nav-open {
 .step,
 .contact-card,
 .mission-card {
-  background: var(--page);
+  background: var(--white);
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 1.5rem 1.4rem;
@@ -1456,14 +1455,14 @@ body.nav-open {
 
 .soft-badges .badge {
   max-width: none;
-  background: var(--page);
+  background: var(--white);
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 0.85rem;
 }
 
 .service {
-  background: var(--page);
+  background: var(--white);
   border: 1px solid var(--line);
   border-radius: 14px;
   margin: 0 0 0.8rem;
@@ -1555,7 +1554,7 @@ body.nav-open {
 .jump-nav a {
   text-decoration: none;
   color: var(--blue-deep);
-  background: var(--page);
+  background: var(--white);
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 0.45rem 0.8rem;
@@ -1751,7 +1750,7 @@ body.nav-open {
 .form {
   display: grid;
   gap: 0.95rem;
-  background: var(--page);
+  background: var(--white);
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 1.3rem;
