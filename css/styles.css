@@ -1613,7 +1613,8 @@ body.nav-open {
   border-top-color: var(--green);
 }
 
-.why-grid .card.card-green {
+.why-grid > article.card.card-green,
+.why-grid > article.card:nth-child(5) {
   background: var(--green-soft);
   border-top-color: var(--green);
 }
