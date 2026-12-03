@@ -682,6 +682,12 @@ body.nav-open {
   border-top-color: var(--green);
 }
 
+.flip-card.flip-blue .flip-front,
+.flip-card.flip-blue .flip-back {
+  background: var(--blue-soft);
+  border-top-color: var(--blue);
+}
+
 .flip-title {
   display: block;
   font-family: var(--serif);
