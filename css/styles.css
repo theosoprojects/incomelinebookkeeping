@@ -1592,12 +1592,12 @@ body.nav-open {
 }
 
 .step:nth-child(odd) {
-  background: var(--white);
+  background: var(--green-soft);
   border-top-color: var(--green);
 }
 
 .step:nth-child(even) {
-  background: var(--paper);
+  background: var(--blue-soft);
   border-top-color: var(--blue);
 }
 
