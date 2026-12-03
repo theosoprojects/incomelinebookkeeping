@@ -1613,6 +1613,11 @@ body.nav-open {
   border-top-color: var(--green);
 }
 
+.why-grid .card-green {
+  background: var(--green-soft);
+  border-top-color: var(--green);
+}
+
 .contact-card h2,
 .form > h2 {
   font-size: 1.7rem;
