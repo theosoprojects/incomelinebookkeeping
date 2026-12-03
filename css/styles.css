@@ -1603,6 +1603,14 @@ body.nav-open {
   color: #fff;
 }
 
+.why-grid {
+  align-items: stretch;
+}
+
+.why-grid .card {
+  height: 100%;
+}
+
 .why-grid .card:nth-child(odd) {
   background: var(--blue-soft);
   border-top-color: var(--blue);

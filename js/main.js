@@ -122,6 +122,25 @@
   openHashTarget();
   window.addEventListener("hashchange", openHashTarget);
 
+  var whyCards = Array.prototype.slice.call(document.querySelectorAll(".why-grid > .card"));
+  function equalizeWhyCards() {
+    if (whyCards.length < 2) return;
+    whyCards.forEach(function (card) { card.style.minHeight = ""; });
+    if (whyCards[0].offsetTop !== whyCards[1].offsetTop) return;
+    var max = 0;
+    whyCards.forEach(function (card) {
+      max = Math.max(max, card.offsetHeight);
+    });
+    whyCards.forEach(function (card) {
+      card.style.minHeight = Math.ceil(max) + "px";
+    });
+  }
+  equalizeWhyCards();
+  window.addEventListener("resize", equalizeWhyCards);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(equalizeWhyCards);
+  }
+
   const form = document.querySelector("#consult-form");
   if (!form) return;
 
