@@ -678,8 +678,8 @@ body.nav-open {
 
 .flip-card:nth-child(even) .flip-front,
 .flip-card:nth-child(even) .flip-back {
-  background: var(--paper);
-  border-top-color: var(--blue);
+  background: var(--green-soft);
+  border-top-color: var(--green);
 }
 
 .flip-title {
