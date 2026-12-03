@@ -1607,6 +1607,11 @@ body.nav-open {
   border-top-color: var(--blue);
 }
 
+.why-grid .card-cloud {
+  background: var(--blue-soft);
+  border-top-color: var(--blue);
+}
+
 .contact-card h2,
 .form > h2 {
   font-size: 1.7rem;
