@@ -803,7 +803,7 @@ body.nav-open {
 .spotlight-profile {
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: var(--white);
+  background: var(--blue-soft);
   padding: 1.1rem 1.15rem;
 }
 
